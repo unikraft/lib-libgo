@@ -4,7 +4,6 @@ package syscall
 
 import _ "unsafe"
 
-//go:linkname c_strerror_r strerror_r
 //go:linkname c_prctl prctl
 //go:linkname c_unshare unshare
 //go:linkname c_mount mount
@@ -53,6 +52,7 @@ import _ "unsafe"
 //go:linkname c_klogctl klogctl
 //go:linkname c_listxattr listxattr
 //go:linkname c_pivot_root pivot_root
+//go:linkname c_prlimit prlimit64
 //go:linkname c_removexattr removexattr
 //go:linkname c_renameat renameat
 //go:linkname c_setfsgid setfsgid

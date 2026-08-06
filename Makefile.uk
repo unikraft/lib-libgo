@@ -46,13 +46,23 @@ $(eval $(call addlib_s,libgobacktrace,$(CONFIG_LIBGO)))
 ################################################################################
 # Original sources
 ################################################################################
-LIBGCC_VERSION=12.1.0
+LIBGCC_VERSION=14.4.0
 LIBGCC_URL=https://ftp.gnu.org/gnu/gcc/gcc-$(LIBGCC_VERSION)/gcc-$(LIBGCC_VERSION).tar.gz
 LIBGO_PATCHDIR=$(LIBGO_BASE)/patches
 LIBGCC_SUBDIR=gcc-$(LIBGCC_VERSION)
 
 ifeq ($(call have_gcc),y)
-$(call error_if_gcc_version_lt,12,1)
+$(call error_if_gcc_version_lt,14,0)
+endif
+
+ifeq ($(CONFIG_LIBGO),y)
+LIBGO_GOC_VER := $(shell $(GOC) -dumpversion 2>/dev/null)
+LIBGO_GOC_VER_MAJOR := $(word 1,$(subst ., ,$(LIBGO_GOC_VER)))
+ifneq ($(LIBGO_GOC_VER_MAJOR),)
+ifeq ($(shell [ "$(LIBGO_GOC_VER_MAJOR)" -ge 14 ] 2>/dev/null && printf y),)
+$(error Require gccgo version >= 14.0 found $(LIBGO_GOC_VER))
+endif
+endif
 endif
 
 $(eval $(call fetch,libgo,$(LIBGCC_URL)))
@@ -74,8 +84,7 @@ LIBGO_COMMON_INCLUDES-y += -I$(LIBGCC_EXTRACTED)/include
 LIBGO_COMMON_INCLUDES-y += -I$(LIBGCC_EXTRACTED)/libgcc
 LIBGO_COMMON_INCLUDES-y += -I$(LIBGCC_EXTRACTED)/gcc
 LIBGO_COMMON_INCLUDES-y += -I$(LIBGCC_EXTRACTED)/gcc/include
-LIBGO_COMMON_INCLUDES-$(CONFIG_ARCH_X86_64) += -I$(LIBGCC_EXTRACTED)/gcc/config/i386
-LIBGO_COMMON_INCLUDES-$(CONFIG_ARCH_ARM_64) += -I$(LIBGCC_EXTRACTED)/gcc/config/aarch64
+LIBGO_COMMON_INCLUDES-y += -idirafter $(shell $(CC) -print-file-name=include)
 
 LIBGO_INCLUDES-y += -I$(LIBGO_BASE)
 LIBGO_INCLUDES-y += -I$(LIBGO_EXTRACTED)

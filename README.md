@@ -18,8 +18,8 @@ compiler-rt before libgo and musl, e.g.:
 
 ```
 
-Currently, you need to use GCC 12 along with gccgo >= 12.
-Only the x86 architecture is supported for the moment.
+Currently, you need to use GCC >= 14 along with gccgo >= 14.
+Both x86_64 and ARM64 architectures are supported.
 If using QEMU, the `-cpu host` option must be passed as an argument, because the default CPU cannot handle 1GB pages.
 
 Please refer to the `README.md` as well as the documentation in the `doc/`

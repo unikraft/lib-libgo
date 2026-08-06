@@ -2,7 +2,7 @@
 
 package runtime
 
-var sigtable = [...]sigTabT{
+var sigtable = [_NSIG]sigTabT{
 	0:          {0, "SIGNONE: no trap"},
 	_SIGHUP: {_SigNotify + _SigKill, "SIGHUP: terminal line hangup"},
 	_SIGINT: {_SigNotify + _SigKill, "SIGINT: interrupt"},

@@ -10,6 +10,6 @@ const defaultGOPPC64 = `power8`
 const defaultGOEXPERIMENT = `fieldtrack`
 const defaultGO_EXTLINK_ENABLED = ``
 const defaultGO_LDSO = ``
-const version = `go1.18 gccgo (GCC) 12.1.0`
+const version = `go1.18 gccgo (GCC) 14.4.0`
 const defaultGOOS = runtime.GOOS
 const defaultGOARCH = runtime.GOARCH
