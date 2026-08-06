@@ -1,4 +1,4 @@
-# This file has been auto-generated for go1.18 gccgo (GCC) 12.1.0.
+# This file has been auto-generated for go1.18 gccgo (GCC) 14.4.0.
 # To re-generate navigate to Unikraft application folder
 #   $ make prepare
 #   $ cd build/libgo/origin
@@ -517,7 +517,7 @@ SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/asan0.go
 SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/dirent.go
 SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/endian_little.go
 SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/env_unix.go
-SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/errstr_glibc.go
+SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/errstr.go
 SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/exec_linux.go
 SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/exec_unix.go
 SYSCALL_SRCS += $(LIBGO_EXTRACTED)/go/syscall/libcall_glibc.go

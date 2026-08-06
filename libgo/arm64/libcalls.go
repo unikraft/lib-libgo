@@ -4,22 +4,6 @@ package syscall
 
 import "unsafe"
 
-// Automatically generated wrapper for strerror_r/strerror_r
-//go:noescape
-//extern-sysinfo strerror_r
-func c_strerror_r(errnum _C_int, b *byte, len Size_t) *byte
-func strerror_r(errnum int, b []byte) (errstr *byte) {
-	var _p2 *byte
-	if len(b) > 0 {
-		_p2 = (*byte)(unsafe.Pointer(&b[0]))
-	} else {
-		_p2 = (*byte)(unsafe.Pointer(&_zero))
-	}
-	_r := c_strerror_r(_C_int(errnum), _p2, Size_t(len(b)))
-	errstr = (*byte)(_r)
-	return
-}
-
 // Automatically generated wrapper for raw_prctl/prctl
 //go:noescape
 //extern-sysinfo prctl
@@ -1249,8 +1233,8 @@ func Setxattr(path string, attr string, data []byte, flags int) (err error) {
 // Automatically generated wrapper for splice/splice
 //go:noescape
 //extern-sysinfo splice
-func c_splice(rfd _C_int, roff *_loff_t, wfd _C_int, woff *_loff_t, len Size_t, flags _C_uint) Ssize_t
-func splice(rfd int, roff *_loff_t, wfd int, woff *_loff_t, len int, flags int) (n int64, err error) {
+func c_splice(rfd _C_int, roff *_libgo_loff_t_type, wfd _C_int, woff *_libgo_loff_t_type, len Size_t, flags _C_uint) Ssize_t
+func splice(rfd int, roff *_libgo_loff_t_type, wfd int, woff *_libgo_loff_t_type, len int, flags int) (n int64, err error) {
 	Entersyscall()
 	_r := c_splice(_C_int(rfd), roff, _C_int(wfd), woff, Size_t(len), _C_uint(flags))
 	n = (int64)(_r)

@@ -4,7 +4,6 @@ package syscall
 
 import _ "unsafe"
 
-//go:linkname c_strerror_r strerror_r
 //go:linkname c_prctl prctl
 //go:linkname c_unshare unshare
 //go:linkname c_mount mount
